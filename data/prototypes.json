@@ -1,0 +1,107 @@
+[
+
+  {
+    "id": "hot-ulan-adana",
+    "title": "Hot-ulan Adana",
+    "date": "Mod Project",
+    "platform": "Hotline Miami Mod (PC)",
+    "badge": "MOD",
+    "color": "amber",
+    "role": "Writer & Level Designer",
+    "team": "BARDEA",
+    "link": null,
+    "linkLabel": null,
+    "repoLink": null,
+    "videoId": "RZm6bHrjaaI",
+    "screenshots": [],
+    "summary": "A custom Hotline Miami mod reimagining the game's fast-paced top-down action in an Adana-inspired setting with an original narrative and custom art.",
+    "tags": [
+      "Hotline Miami Mod",
+      "Level Design",
+      "Narrative Design",
+      "BARDEA"
+    ],
+    "highlights": [
+      "Wrote the original story, dialogue, and narrative pacing tailored to an Adana-themed setting.",
+      "Designed all playable levels, focusing on sightlines, enemy placement, and high-tempo combat flow.",
+      "Collaborated closely with 3 artists in team BARDEA to align custom visuals and environmental storytelling with level layouts."
+    ]
+  },
+    {
+    "id": "asset",
+    "title": "A.S.S.E.T.",
+    "date": "Prototype",
+    "platform": "Unity (PC) | Prototype",
+    "badge": "PROTOTYPE",
+    "color": "cyan",
+    "role": "Game Designer & Developer",
+    "team": "Brutalist Studio",
+    "link": null,
+    "linkLabel": null,
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [],
+    "summary": "An early-stage gameplay prototype developed with Brutalist Studio to test core mechanics and technical feasibility.",
+    "tags": [
+      "Prototype",
+      "Brutalist Studio",
+      "Rapid Iteration",
+      "Gameplay Systems"
+    ],
+    "highlights": [
+      "Built as a playable mechanical prototype to validate core game feel and architecture before full production."
+    ]
+  },
+  
+  {
+    "id": "dgd-snake-202",
+    "title": "DGD Snake 202",
+    "date": "Course Project",
+    "platform": "Unity (PC)",
+    "badge": "PROTOTYPE",
+    "color": "cyan",
+    "role": "Unity Developer",
+    "team": "University Course Project",
+    "link": "https://mushuacan.itch.io/",
+    "linkLabel": "View on itch.io",
+    "repoLink": "https://github.com/mushuacan/dgdSnake202",
+    "videoId": "RgoPKBemaTE",
+    "screenshots": [],
+    "summary": "My foundational Unity course project—a classic Snake game expanded with dynamic background music transitions and audio settings, serving as the milestone where I learned the Unity engine.",
+    "tags": [
+      "Unity",
+      "C#",
+      "Dynamic Audio",
+      "Audio Settings UI",
+      "Foundations"
+    ],
+    "highlights": [
+      "Core Unity Learning Milestone: Built core movement, collision, and game loop logic while mastering Unity's component architecture.",
+      "Audio Implementation: Added dynamic/changing music tracks and interactive audio volume/settings controls."
+    ]
+  },
+  {
+    "id": "wander-cog",
+    "title": "Wander Cog",
+    "date": "Concept",
+    "platform": "Game Design Concept",
+    "badge": "CONCEPT",
+    "color": "green",
+    "role": "Game Designer",
+    "team": "Brutalist Studio",
+    "link": null,
+    "linkLabel": null,
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [],
+    "summary": "An original game concept prepared with Brutalist Studio during pre-production ideation.",
+    "tags": [
+      "Game Concept",
+      "Brutalist Studio",
+      "Pre-Production"
+    ],
+    "highlights": [
+      "Archival record of an early Brutalist Studio game design concept."
+    ]
+  }
+]

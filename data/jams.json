@@ -1,0 +1,164 @@
+[
+  {
+    "id": "tepeden-kaydirmaca",
+    "title": "Tepeden Kaydırmaca",
+    "date": "Game Jam",
+    "platform": "PC | 2-Player Local Platformer",
+    "badge": "GAME JAM · 2P",
+    "color": "amber",
+    "role": "Game Designer & Developer",
+    "team": "Game Jam Project",
+    "link": "https://mushuacan.itch.io/tepeden-kaymaca",
+    "linkLabel": "Play on itch.io",
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [
+      "assets/tepeden_kaymaca_1.png",
+      "assets/tepeden_kaymaca_2.png",
+      "assets/tepeden_kaymaca_3.png"
+    ],
+    "summary": "A fast, chaotic 2-player local platformer created during a game jam where players race downhill on sleds while battling in a snowball fight.",
+    "tags": [
+      "Game Jam",
+      "2P Local",
+      "Physics Movement",
+      "Game Feel",
+      "Platformer"
+    ],
+    "highlights": [
+      "Focused on immediate pick-up-and-play fun, momentum-based downhill sledding physics, and competitive local multiplayer.",
+      "Scoped and shipped a complete playable loop under tight jam deadlines."
+    ]
+  },
+  {
+    "id": "imposible-game",
+    "title": "Imposible Game",
+    "date": "Early Jam",
+    "platform": "Web (Scratch)",
+    "badge": "EARLY JAM · SCRATCH",
+    "color": "amber",
+    "role": "Creator",
+    "team": "Game Jam Project",
+    "link": "https://scratch.mit.edu/projects/487354382/",
+    "linkLabel": "Play on Scratch",
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [],
+    "summary": "A playful, tricky early game jam entry built in Scratch—preserving the roots of my game dev journey and love for cheeky level design.",
+    "tags": [
+      "Scratch",
+      "Early Jam",
+      "Web Playable",
+      "Game Dev Roots"
+    ],
+    "highlights": [
+      "Created during my early game jam years, focusing on playful challenge and quick iteration.",
+      "Playable directly in the browser via Scratch."
+    ]
+  },
+  {
+    "id": "renk-cumbusu",
+    "title": "Renk Cümbüşü",
+    "date": "Game Jam",
+    "platform": "Mobile / Tilt Controls",
+    "badge": "GAME JAM · TILT",
+    "color": "cyan",
+    "role": "Game Developer",
+    "team": "Game Jam Project (with Yusa CAN)",
+    "link": "https://yusoft-games.itch.io/renk-cmbs",
+    "linkLabel": "Play on itch.io",
+    "repoLink": null,
+    "videoId": "F3xUGoiR5D4",
+    "screenshots": [],
+    "summary": "A colorful tilt-controlled game built during a game jam, centered around responsive accelerometer/tilt input and quick arcade reflexes.",
+    "tags": [
+      "Game Jam",
+      "Tilt Controls",
+      "Arcade",
+      "Collaboration"
+    ],
+    "highlights": [
+      "Implemented tilt-based input mechanics and fast-paced arcade feedback.",
+      "Built collaboratively under game jam time limits."
+    ]
+  },
+  {
+    "id": "beynelebyat",
+    "title": "Beynelebyat",
+    "date": "Game Jam",
+    "platform": "PC | Experimental",
+    "badge": "GAME JAM · ABSTRACT",
+    "color": "cyan",
+    "role": "Game Designer & Developer",
+    "team": "Game Jam Project",
+    "link": "https://mushuacan.itch.io/beynelebyat",
+    "linkLabel": "Play on itch.io",
+    "repoLink": null,
+    "videoId": "6HV-2Y-V0ak",
+    "screenshots": [],
+    "summary": "An abstract, experimental interactive experience developed for a game jam, exploring surreal presentation and unconventional player feedback.",
+    "tags": [
+      "Game Jam",
+      "Experimental",
+      "Abstract",
+      "Atmospheric"
+    ],
+    "highlights": [
+      "Rapidly prototyped to experiment with non-traditional mechanics and atmospheric storytelling.",
+      "Demonstrates creative risk-taking and quick ideation under jam constraints."
+    ]
+  },
+  {
+    "id": "canalan",
+    "title": "CanAlan",
+    "date": "Game Jam",
+    "platform": "Console (C#)",
+    "badge": "CONSOLE · C# · JAM",
+    "color": "green",
+    "role": "Creator & Developer",
+    "team": "Game Jam Project",
+    "link": "https://mushuacan.itch.io/canalan",
+    "linkLabel": "Play on itch.io",
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [],
+    "summary": "A philosophical and experimental text-based game written in C# and played entirely in the console, created during a game jam to evoke mood and choice through text pacing.",
+    "tags": [
+      "C#",
+      "Console",
+      "Game Jam",
+      "Philosophical",
+      "Experimental"
+    ],
+    "highlights": [
+      "Uses terminal pacing, branching narrative states, and minimalist typography to build atmosphere without graphics.",
+      "Combines pure C# console programming with experimental narrative design."
+    ]
+  },
+  {
+    "id": "ruya-lordunun-parkurlari",
+    "title": "Rüya Lordunun Parkurları",
+    "date": "Early Jam (Mağara Jam)",
+    "platform": "Web (Scratch)",
+    "badge": "EARLY JAM · SCRATCH",
+    "color": "green",
+    "role": "Creator",
+    "team": "Mağara Jam Entry",
+    "link": "https://scratch.mit.edu/projects/430067102/",
+    "linkLabel": "Play on Scratch",
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [],
+    "summary": "One of my earliest game jam projects (Mağara Jam), a Scratch platforming obstacle course marking the beginning of my game design path.",
+    "tags": [
+      "Scratch",
+      "Mağara Jam",
+      "Platformer",
+      "Game Dev Roots"
+    ],
+    "highlights": [
+      "Built under jam constraints as one of my very first shipped web-playable games.",
+      "Playable directly in the browser via Scratch."
+    ]
+  }
+]

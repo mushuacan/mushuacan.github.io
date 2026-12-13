@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUSHUACAN // Unity Developer &amp; Technical Game Designer</title>
+  <title>mushuacan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -126,6 +126,14 @@
       animation: viewFadeIn 0.2s ease-out forwards;
     }
 
+    /* Responsive ASCII Logo */
+    .ascii-logo {
+      font-size: clamp(0.45rem, 1.55vw, 0.92rem);
+      line-height: 1.15;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
@@ -165,31 +173,9 @@
         </button>
       </div>
 
-      <!-- Clean Navigation Bar -->
-      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm" aria-label="Primary Navigation">
-        <button data-nav="home" onclick="runCommand('cd /home', () => renderView('home'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#4ade80] transition">
-          /home
-        </button>
-        <button data-nav="projects" onclick="runCommand('cd /projects', () => renderView('projects'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#4ade80] transition">
-          /projects
-        </button>
-        <button data-nav="experiments" onclick="runCommand('cd /experiments', () => renderView('experiments'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#fbbf24] transition">
-          /experiments
-        </button>
-        <button data-nav="skills" onclick="runCommand('cat skills.json', () => renderView('skills'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#38bdf8] transition">
-          /skills
-        </button>
-        <button data-nav="contact" onclick="runCommand('cd /contact', () => renderView('contact'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#4ade80] transition">
-          /contact
-        </button>
-        <button
-          id="crt-toggle"
-          onclick="toggleCRT()"
-          title="Toggle subtle scanlines"
-          class="ml-1 px-2 py-1.5 rounded border border-[#223040] text-[11px] text-[#8b9eb3] hover:text-[#4ade80] hover:border-[#4ade80] transition"
-        >
-          CRT:ON
-        </button>
+      <!-- Clean Dynamic Navigation Bar (Auto-wraps safely if many tabs are added) -->
+      <nav id="top-nav" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm" aria-label="Primary Navigation">
+        <!-- Populated dynamically from data/site.json -->
       </nav>
     </div>
   </header>
@@ -241,7 +227,7 @@
             <span id="console-status" class="truncate text-[#e2e8f0]">READY // Click anywhere or type 'help'</span>
           </div>
           <span class="text-[10px] sm:text-[11px] text-[#64748b] truncate">
-            // Web UI crafted with AI assistance — games, systems &amp; gameplay code by Mushuacan (still human).
+            // Web UI crafted with AI assistance — games, systems &amp; gameplay code by mushuacan (still human).
           </span>
         </div>
 
@@ -277,183 +263,222 @@
 
   <script>
     // =========================================================================
-    // DATA LAYER: Mushuacan's Real Featured Games & Experimental Projects
+    // MODULAR DATA-DRIVEN PORTFOLIO ENGINE
     // =========================================================================
 
-    const FEATURED_GAMES = [
-      {
-        id: 'warchaic',
-        code: '[01]',
-        title: 'Warchaic',
-        date: '11/2026',
-        platform: 'Unity (PC) | Online 1v1 Strategy',
-        badge: 'STEAM',
-        badgeColor: 'text-[#38bdf8] border-[#38bdf8]/40 bg-[#38bdf8]/10',
-        role: 'Technical Artist & UI Designer',
-        team: 'Indie Project (as BIG-E)',
-        link: 'https://store.steampowered.com/app/5094400/Warchaic/',
-        linkLabel: 'View on Steam',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: null,
-        summary: 'A fast-paced online 1v1 strategy game spanning 5 historical ages and 6 unique civilizations, featuring an auto-advancing frontline, economy management, and Policy Age Cards.',
-        tags: ['Unity', 'C#', '2D Modular Rigging', 'Network Sync', 'DOTween', 'UI Pipeline'],
-        highlights: [
-          'Modular 2D Skeletal Rigging: Designed a reusable base skeletal template in Unity that generates new units instantly by swapping sprite lists, animating all units natively in-engine.',
-          'Animation-Network Synchronization: Partnered on core networking logic to guarantee exact combat timing—ensuring hits and unit deaths resolve simultaneously across both clients in online 1v1 matches.',
-          'UI Polish & Environment: Built fluid main menu and HUD transitions with DOTween and implemented a dynamic day/night cycle background.',
-          'Art & Audio Pipeline: Integrated and optimized 2D/UI assets using AI-assisted workflows paired with manual sprite editing/clean-ups in Krita & Photopea, plus CC0 SFX and AI-assisted BGM direction.'
-        ]
+    const ASCII_BANNER = [
+      '                               __                                      ',
+      '   ____ ___   __  __  _____   / /_   __  __  ____ _  _____  ____ _  ____ ',
+      '  / __ `__ \\ / / / / / ___/  / __ \\ / / / / / __ `/ / ___/ / __ `/ / __ \\',
+      ' / / / / / // /_/ / (__  )  / / / // /_/ / / /_/ / / /__  / /_/ / / / / /',
+      '/_/ /_/ /_/ \\__,_/ /____/  /_/ /_/ \\__,_/  \\__,_/  \\___/  \\__,_/ /_/ /_/ '
+    ].join('\n');
+
+    const THEME_MAP = {
+      green: {
+        text: 'text-[#4ade80]',
+        glow: 'glow-green',
+        cardHover: 'term-card',
+        badge: 'text-[#4ade80] border-[#4ade80]/40 bg-[#4ade80]/10',
+        btn: 'bg-[#4ade80] text-[#0b0f14] hover:bg-[#86efac]',
+        borderHover: 'hover:border-[#4ade80] hover:text-[#4ade80]',
+        navActive: ['border-[#4ade80]', 'text-[#4ade80]', 'bg-[#4ade80]/10']
       },
-      {
-        id: 'cinderbourne',
-        code: '[02]',
-        title: 'Cinderbourne',
-        date: '01/2026',
-        platform: 'Unity (PC) | Single-player',
-        badge: 'SOULSLIKE METROIDVANIA',
-        badgeColor: 'text-[#4ade80] border-[#4ade80]/40 bg-[#4ade80]/10',
-        role: 'Game Designer & Gameplay Programmer',
-        team: 'Graduation Project (as Brutalist Studio)',
-        link: 'https://mushuacan.itch.io/cinderbourne',
-        linkLabel: 'View on itch.io',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: 'yytNmiVb9Rc',
-        summary: 'A challenging 2D Soulslike Metroidvania set in a dark, ruined world—built around deliberate stamina-based combat, frame-accurate hitboxes, and interconnected exploration.',
-        tags: ['Unity', 'C#', 'Finite State Machine', 'Hitbox/Hurtbox', 'Object Pooling', 'Tilemap'],
-        highlights: [
-          'Combat & Mechanics: Designed and programmed stamina-based melee combat, dodge-roll invincibility frames (i-frames), and punishing multi-pattern boss encounters.',
-          'Custom Hitbox/Hurtbox System: Engineered a dedicated collision architecture decoupled from physics bodies for frame-accurate combat precision.',
-          'Modular FSM Architecture: Built a clean Finite State Machine (FSM) driving both responsive player controls and complex enemy/boss AI behaviors.',
-          'Level Design & Optimization: Crafted interconnected Metroidvania zones using Unity Tilemaps and implemented Object Pooling to eliminate runtime GC spikes during heavy combat.'
-        ]
+      amber: {
+        text: 'text-[#fbbf24]',
+        glow: 'glow-amber',
+        cardHover: 'term-card-amber',
+        badge: 'text-[#fbbf24] border-[#fbbf24]/40 bg-[#fbbf24]/10',
+        btn: 'bg-[#fbbf24] text-[#0b0f14] hover:bg-[#fcd34d]',
+        borderHover: 'hover:border-[#fbbf24] hover:text-[#fbbf24]',
+        navActive: ['border-[#fbbf24]', 'text-[#fbbf24]', 'bg-[#fbbf24]/10']
       },
-      {
-        id: 'zombi-slayers',
-        code: '[03]',
-        title: 'Zombi Slayers',
-        date: '06/2025',
-        platform: 'Unity (PC) | 2-Player Local Co-op',
-        badge: 'CO-OP ACTION',
-        badgeColor: 'text-[#fbbf24] border-[#fbbf24]/40 bg-[#fbbf24]/10',
-        role: 'Game Designer & Unity Developer',
-        team: 'Final Project (as Brutalist Studio)',
-        link: 'https://mushuacan.itch.io/zombi-slayers',
-        linkLabel: 'View on itch.io',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: 'OqaVOOWLUH4',
-        summary: 'A 2-player local co-op 2D side-scrolling run-and-gun action game focused on cooperative synergy, class roles, and escalating wave pacing.',
-        tags: ['Unity', 'C#', '2P Local Co-op', 'Level Pacing', 'Class Synergy', 'Boss Fight'],
-        highlights: [
-          'Content & Pacing: Designed 10 progressive levels featuring 5 distinct enemy types and a final boss encounter, delivering 20–50 minutes of cooperative gameplay.',
-          'Character & Synergy Design: Implemented 3 playable characters with distinct weapons, combat styles, and stats to actively encourage tactical 2-player teamwork.'
-        ]
-      },
-      {
-        id: 'aerial-phoenix',
-        code: '[04]',
-        title: 'Aerial Phoenix',
-        date: '12/2024',
-        platform: 'Unity (PC) | Single-player',
-        badge: 'SHOOT \'EM UP',
-        badgeColor: 'text-[#38bdf8] border-[#38bdf8]/40 bg-[#38bdf8]/10',
-        role: 'Unity Developer',
-        team: 'Final Project (as Brutalist Studio)',
-        link: 'https://mushuacan.itch.io/aerial-phoenix',
-        linkLabel: 'View on itch.io',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: 'OAZXgrSKzRg',
-        summary: 'A classic top-down vertical arcade Shoot \'em up featuring tight aircraft controls, enemy squadrons with unique attack patterns, and a multi-phase boss fight.',
-        tags: ['Unity', 'C#', 'Object Pooling', 'Boss AI', 'Arcade Loop'],
-        highlights: [
-          'Core Gameplay & Boss Fight: Programmed responsive player aircraft movement, shooting mechanics, and a multi-phase boss encounter across a fast-paced vertical stage.',
-          'Performance & Enemies: Built 3 enemy aircraft types with unique attack patterns and utilized Object Pooling to handle high-volume projectile waves smoothly.'
-        ]
+      cyan: {
+        text: 'text-[#38bdf8]',
+        glow: 'glow-cyan',
+        cardHover: 'term-card-cyan',
+        badge: 'text-[#38bdf8] border-[#38bdf8]/40 bg-[#38bdf8]/10',
+        btn: 'bg-[#38bdf8] text-[#0b0f14] hover:bg-[#7dd3fc]',
+        borderHover: 'hover:border-[#38bdf8] hover:text-[#38bdf8]',
+        navActive: ['border-[#38bdf8]', 'text-[#38bdf8]', 'bg-[#38bdf8]/10']
       }
-    ];
+    };
 
-    const EXPERIMENTAL_PROJECTS = [
-      {
-        id: 'beynelebyat',
-        code: '[EXP-01]',
-        title: 'Beynelebyat',
-        category: 'Abstract & Experimental',
-        platform: 'PC / itch.io',
-        link: 'https://mushuacan.itch.io/',
-        linkLabel: 'View on itch.io',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: '6HV-2Y-V0ak',
-        summary: 'An abstract, experimental interactive experience exploring unconventional mechanics, surreal presentation, and player interpretation.',
-        highlights: [
-          'Rapidly prototyped to experiment with non-traditional feedback loops and atmospheric design.',
-          'Part of an ongoing personal catalog of indie experiments on itch.io.'
-        ]
+    const FALLBACK_SITE = {
+      name: 'mushuacan',
+      role: 'Unity Developer & Technical Game Designer',
+      status: 'AVAILABLE FOR GAME DEV ROLES',
+      location: 'Istanbul, Turkey · Istinye Univ. Digital Game Design (2022–2026)',
+      bio: 'Bridging game design vision and technical execution. Focused on modular gameplay systems (FSM, Object Pooling), frame-accurate combat mechanics (Hitbox/Hurtbox), 2D Modular Skeletal Rigging, and Network Synchronization.',
+      sections: [
+        {
+          id: 'projects',
+          label: '/projects',
+          code: '[01] DIR',
+          color: 'green',
+          subtitle: 'Featured Unity & Indie Games',
+          description: 'Warchaic (Steam), Cinderbourne, Zombi Slayers, Aerial Phoenix, Kervan.exe, and Tepeden Kaydırmaca.',
+          dataFile: 'data/projects.json'
+        },
+        {
+          id: 'experiments',
+          label: '/experiments',
+          code: '[02] DIR',
+          color: 'amber',
+          subtitle: 'Experimental & Abstract Works',
+          description: 'Beynelebyat and CanAlan — abstract, philosophical, and unconventional interactive pieces.',
+          dataFile: 'data/experiments.json'
+        }
+      ],
+      skills: {
+        developer: 'mushuacan',
+        role: 'Unity Developer & Technical Game Designer',
+        location: 'Istanbul, Turkey',
+        education: {
+          university: 'Istinye University',
+          degree: 'Digital Game Design',
+          period: '2022–2026'
+        },
+        languages: ['Turkish (Native)', 'English (B2)'],
+        skills: {
+          game_engines_and_vcs: ['Unity (C#)', 'Unreal Engine', 'Git', 'GitHub'],
+          architecture_and_systems: [
+            'Finite State Machines (FSM)',
+            'Object Pooling',
+            'Custom Hitbox/Hurtbox Systems',
+            'Network Synchronization',
+            'Game Feel / Juice'
+          ],
+          game_design: ['System Design', 'Combat Mechanics', 'Level Design (Tilemap)', 'Balancing', 'Prototyping'],
+          tech_art_and_ui: ['2D Modular Skeletal Rigging', 'UI Implementation & Polish (DOTween)', 'Krita', 'Photopea']
+        }
       },
-      {
-        id: 'kervan',
-        code: '[EXP-02]',
-        title: 'Kervan.exe',
-        category: 'Text-Based Trading & Economy',
-        platform: 'Console / itch.io',
-        link: 'https://mushuacan.itch.io/',
-        linkLabel: 'View on itch.io',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: null,
-        summary: 'A text-based trading and caravan simulation game built to isolate and test pure systems design, resource balancing, and risk-reward economic loops.',
-        highlights: [
-          'Strips away graphical noise to focus 100% on market dynamics, supply/demand decisions, and caravan survival.',
-          'Demonstrates systems design, economy balancing, and clean state management in a minimalist interface.'
-        ]
-      },
-      {
-        id: 'canalan',
-        code: '[EXP-03]',
-        title: 'CanAlan',
-        category: 'Console Philosophical & Experimental',
-        platform: 'Console / itch.io',
-        link: 'https://mushuacan.itch.io/',
-        linkLabel: 'View on itch.io',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: null,
-        summary: 'A console-played, text-based philosophical and experimental narrative game exploring choice, pacing, and atmospheric storytelling purely through text.',
-        highlights: [
-          'Uses terminal pacing, typography, and branching narrative states to build tension without visual assets.',
-          'Showcases creative direction and experimental game design outside conventional commercial templates.'
-        ]
-      },
-      {
-        id: 'tepeden-kaydirmaca',
-        code: '[EXP-04]',
-        title: 'Tepeden Kaydırmaca',
-        category: '2-Player Local Sledding Platformer',
-        platform: 'PC / itch.io',
-        link: 'https://mushuacan.itch.io/',
-        linkLabel: 'View on itch.io',
-        repoLink: 'https://github.com/mushuacan',
-        videoId: null,
-        summary: 'A fast, playful 2-player local platformer where players race downhill on sleds while engaging in a chaotic snowball fight.',
-        highlights: [
-          'Focuses on immediate pick-up-and-play fun, momentum-based downhill movement, and competitive local multiplayer.',
-          'Demonstrates rapid prototyping and game feel iteration.'
-        ]
-      }
-    ];
+      contact: [
+        {
+          type: 'email',
+          label: '// EMAIL',
+          title: 'mushuacan@gmail.com',
+          url: 'mailto:mushuacan@gmail.com',
+          subtitle: 'Direct email',
+          color: 'green'
+        },
+        {
+          type: 'link',
+          label: '// ITCH.IO CATALOG',
+          title: 'mushuacan.itch.io ↗',
+          url: 'https://mushuacan.itch.io',
+          subtitle: 'Playable builds & indie catalog',
+          color: 'amber'
+        },
+        {
+          type: 'link',
+          label: '// GITHUB PROFILE',
+          title: 'github.com/mushuacan ↗',
+          url: 'https://github.com/mushuacan',
+          subtitle: 'Source code & repositories',
+          color: 'cyan'
+        },
+        {
+          type: 'link',
+          label: '// STEAM RELEASE',
+          title: 'Warchaic on Steam ↗',
+          url: 'https://store.steampowered.com/app/5094400/Warchaic/',
+          subtitle: 'Online 1v1 Strategy (BIG-E)',
+          color: 'cyan'
+        }
+      ]
+    };
 
-    // =========================================================================
-    // STATE & SIGNATURE BOTTOM CONSOLE ENGINE
-    // =========================================================================
+    const FALLBACK_ITEMS = {
+      projects: [],
+      experiments: []
+    };
 
+    let SITE_CONFIG = FALLBACK_SITE;
+    let SECTION_ITEMS = FALLBACK_ITEMS;
     let currentView = 'home';
     let activeTimers = [];
+
+    // =========================================================================
+    // EXTERNAL JSON LOADER
+    // =========================================================================
+
+    async function loadModularData() {
+      try {
+        const res = await fetch('./data/site.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('No external site.json');
+        const siteData = await res.json();
+        SITE_CONFIG = siteData;
+
+        const loadedItems = {};
+        await Promise.all(
+          (SITE_CONFIG.sections || []).map(async (sec) => {
+            try {
+              const secRes = await fetch(`./${sec.dataFile}`, { cache: 'no-store' });
+              if (!secRes.ok) throw new Error(`Missing ${sec.dataFile}`);
+              loadedItems[sec.id] = await secRes.json();
+            } catch (_) {
+              loadedItems[sec.id] = FALLBACK_ITEMS[sec.id] || [];
+            }
+          })
+        );
+        SECTION_ITEMS = loadedItems;
+      } catch (_) {
+        SITE_CONFIG = FALLBACK_SITE;
+        SECTION_ITEMS = FALLBACK_ITEMS;
+      }
+
+      document.title = SITE_CONFIG.name || 'mushuacan';
+      buildTopNavigation();
+      renderView('home');
+    }
+
+    function buildTopNavigation() {
+      const nav = document.getElementById('top-nav');
+      const sectionLinks = (SITE_CONFIG.sections || []).map((sec) => {
+        const theme = THEME_MAP[sec.color] || THEME_MAP.green;
+        return `
+          <button
+            data-nav="${sec.id}"
+            onclick="runCommand('cd ${sec.label}', () => renderView('section', '${sec.id}'))"
+            class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] ${theme.borderHover} transition"
+          >
+            ${escapeHtml(sec.label)}
+          </button>
+        `;
+      }).join('');
+
+      nav.innerHTML = `
+        <button data-nav="home" onclick="runCommand('cd /home', () => renderView('home'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#4ade80] transition">
+          /home
+        </button>
+        ${sectionLinks}
+        <button data-nav="skills" onclick="runCommand('cat skills.json', () => renderView('skills'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#38bdf8] transition">
+          /skills
+        </button>
+        <button data-nav="contact" onclick="runCommand('cd /contact', () => renderView('contact'))" class="nav-btn px-2.5 py-1.5 rounded border border-transparent hover:border-[#223040] hover:text-[#4ade80] transition">
+          /contact
+        </button>
+        <button
+          id="crt-toggle"
+          onclick="toggleCRT()"
+          title="Toggle subtle retro scanlines"
+          class="ml-1 px-2 py-1.5 rounded border border-[#223040] text-[11px] text-[#8b9eb3] hover:text-[#4ade80] hover:border-[#4ade80] transition"
+        >
+          CRT:ON
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // SIGNATURE BOTTOM CONSOLE ENGINE
+    // =========================================================================
 
     function clearPendingTimers() {
       activeTimers.forEach(t => clearTimeout(t));
       activeTimers = [];
     }
 
-    /**
-     * Types a command rapidly in the bottom console (10ms/char),
-     * shows a crisp loading progress indicator (~180ms), then renders the target view.
-     */
     function runCommand(cmdText, onComplete, instant = false) {
       clearPendingTimers();
 
@@ -476,7 +501,7 @@
       statusEl.textContent = 'EXECUTING...';
 
       let idx = 0;
-      const charDelay = 10; // Snappy & responsive
+      const charDelay = 10;
 
       function typeNext() {
         if (idx < cmdText.length) {
@@ -496,8 +521,9 @@
               autoDisplay.classList.remove('flex');
               manualInput.classList.remove('hidden');
               manualInput.value = '';
+              manualInput.focus({ preventScroll: true });
             }, 80));
-          }, 160));
+          }, 150));
         }
       }
 
@@ -505,19 +531,26 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+    function formatRoleHighlight(str) {
+      return escapeHtml(str).replace(/\*([^*]+)\*/g, '<span class="text-[#4FCBFF] font-bold">$1</span>');
     }
 
     function updateHeaderAndNav(pathLabel, navKey) {
       document.getElementById('header-path').textContent = pathLabel;
       document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove(
+          'border-[#4ade80]', 'text-[#4ade80]', 'bg-[#4ade80]/10',
+          'border-[#fbbf24]', 'text-[#fbbf24]', 'bg-[#fbbf24]/10',
+          'border-[#38bdf8]', 'text-[#38bdf8]', 'bg-[#38bdf8]/10'
+        );
         if (btn.dataset.nav === navKey) {
           btn.classList.add('border-[#4ade80]', 'text-[#4ade80]', 'bg-[#4ade80]/10');
           btn.classList.remove('border-transparent');
         } else {
-          btn.classList.remove('border-[#4ade80]', 'text-[#4ade80]', 'bg-[#4ade80]/10');
           btn.classList.add('border-transparent');
         }
       });
@@ -537,23 +570,22 @@
       setTimeout(() => toast.classList.add('hidden'), 2200);
     }
 
-    function copyEmail() {
+    function copyText(text) {
       const tempInput = document.createElement('input');
-      tempInput.value = 'mushuacan@gmail.com';
+      tempInput.value = text;
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
         document.execCommand('copy');
-        runCommand('echo "mushuacan@gmail.com" | copy', () => {
-          showToast('Copied to clipboard: mushuacan@gmail.com');
+        runCommand(`echo "${text}" | copy`, () => {
+          showToast(`Copied to clipboard: ${text}`);
         });
-      } catch (err) {
-        showToast('Email: mushuacan@gmail.com');
+      } catch (_) {
+        showToast(text);
       }
       document.body.removeChild(tempInput);
     }
 
-    // Switch between "[1] VIDEO" and "[2] SCREENSHOTS" inside a Project/Experiment Room
     function switchViewportTab(tabName) {
       const videoPane = document.getElementById('pane-video');
       const shotsPane = document.getElementById('pane-screenshots');
@@ -578,23 +610,11 @@
       }
     }
 
-    // Graceful fallback when a screenshot hasn't been uploaded to GitHub /assets yet
-    function handleImgError(imgEl, expectedPath) {
-      const wrapper = imgEl.parentElement;
-      if (!wrapper) return;
-      wrapper.innerHTML = `
-        <div class="viewport-grid w-full h-44 sm:h-52 rounded-lg border border-dashed border-[#223040] p-4 flex flex-col items-center justify-center text-center gap-2">
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#fbbf24]/10 text-[#fbbf24] border border-[#fbbf24]/30">
-            [MISSING FILE]
-          </span>
-          <p class="text-xs text-[#94a3b8] max-w-xs leading-relaxed">
-            Upload <code class="text-[#38bdf8]">${expectedPath}</code> to your GitHub repo to display here.
-          </p>
-        </div>
-      `;
+    function handleImgError(imgEl) {
+      const card = imgEl.closest('.shot-card');
+      if (card) card.remove();
     }
 
-    // Lightbox Controls for Loaded Screenshots
     function openLightbox(src, caption) {
       const modal = document.getElementById('lightbox-modal');
       const img = document.getElementById('lightbox-img');
@@ -605,19 +625,32 @@
     }
 
     function closeLightbox() {
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.add('hidden');
+      document.getElementById('lightbox-modal').classList.add('hidden');
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const lightboxOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+        if (lightboxOpen) return;
+        const manualInput = document.getElementById('manual-cmd-input');
+        if (!manualInput || manualInput.classList.contains('hidden')) return;
+        if (document.activeElement === manualInput) return;
+        if ((e.key.length === 1 && e.key !== ' ') || e.key === 'Backspace') {
+          manualInput.focus({ preventScroll: true });
+        }
+      });
     });
 
     // =========================================================================
     // VIEW RENDERERS
     // =========================================================================
 
-    function renderView(viewName, param = null) {
+    function renderView(viewName, param = null, subParam = null) {
       currentView = viewName;
       const vp = document.getElementById('viewport');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -625,20 +658,18 @@
       if (viewName === 'home') {
         updateHeaderAndNav('/home', 'home');
         vp.innerHTML = getHomeHTML();
-      } else if (viewName === 'projects') {
-        updateHeaderAndNav('/projects', 'projects');
-        vp.innerHTML = getProjectsListHTML();
-      } else if (viewName === 'project-detail') {
-        const game = FEATURED_GAMES.find(g => g.id === param) || FEATURED_GAMES[0];
-        updateHeaderAndNav(`/projects/${game.id}`, 'projects');
-        vp.innerHTML = getProjectDetailHTML(game);
-      } else if (viewName === 'experiments') {
-        updateHeaderAndNav('/experiments', 'experiments');
-        vp.innerHTML = getExperimentsListHTML();
-      } else if (viewName === 'experiment-detail') {
-        const exp = EXPERIMENTAL_PROJECTS.find(x => x.id === param) || EXPERIMENTAL_PROJECTS[0];
-        updateHeaderAndNav(`/experiments/${exp.id}`, 'experiments');
-        vp.innerHTML = getExperimentDetailHTML(exp);
+      } else if (viewName === 'section') {
+        const sec = (SITE_CONFIG.sections || []).find(s => s.id === param) || SITE_CONFIG.sections[0];
+        if (!sec) return renderView('home');
+        updateHeaderAndNav(sec.label, sec.id);
+        vp.innerHTML = getSectionListHTML(sec);
+      } else if (viewName === 'item-detail') {
+        const sec = (SITE_CONFIG.sections || []).find(s => s.id === param);
+        const items = SECTION_ITEMS[param] || [];
+        const item = items.find(i => i.id === subParam) || items[0];
+        if (!sec || !item) return renderView('home');
+        updateHeaderAndNav(`${sec.label}/${item.id}`, sec.id);
+        vp.innerHTML = getItemDetailHTML(sec, item);
       } else if (viewName === 'skills') {
         updateHeaderAndNav('/skills.json', 'skills');
         vp.innerHTML = getSkillsHTML();
@@ -648,59 +679,51 @@
       }
     }
 
-    // 1. CLEAN HOME VIEW
     function getHomeHTML() {
+      const sectionCards = (SITE_CONFIG.sections || []).map((sec) => {
+        const theme = THEME_MAP[sec.color] || THEME_MAP.green;
+        const count = (SECTION_ITEMS[sec.id] || []).length;
+        return `
+          <button
+            onclick="runCommand('cd ${sec.label}', () => renderView('section', '${sec.id}'))"
+            class="term-panel ${theme.cardHover} text-left p-5 space-y-2.5 cursor-pointer"
+          >
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold ${theme.text}">${escapeHtml(sec.code || '[DIR]')}</span>
+              <span class="text-[#8b9eb3]">${count} ${count === 1 ? 'Item' : 'Items'}</span>
+            </div>
+            <div class="text-lg font-bold text-[#e2e8f0]">${escapeHtml(sec.label)}</div>
+            <p class="text-xs text-[#94a3b8] leading-relaxed">${escapeHtml(sec.description || sec.subtitle || '')}</p>
+          </button>
+        `;
+      }).join('');
+
+      const firstSec = (SITE_CONFIG.sections || [])[0];
+      const secondSec = (SITE_CONFIG.sections || [])[1];
+
       return `
         <section class="view-enter space-y-8">
-          <!-- Hero Identity Card -->
           <div class="term-panel p-6 sm:p-8 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8b9eb3]">
               <span class="px-2.5 py-1 rounded bg-[#4ade80]/10 border border-[#4ade80]/30 text-[#4ade80] font-semibold">
-                STATUS: AVAILABLE FOR GAME DEV ROLES
+                STATUS: ${escapeHtml(SITE_CONFIG.status)}
               </span>
-              <span>Istanbul, Turkey &middot; Istinye Univ. Digital Game Design (2022–2026)</span>
+              <span>${escapeHtml(SITE_CONFIG.location)}</span>
             </div>
 
-            <div class="space-y-2">
-              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#4ade80] glow-green">
-                MUSHUACAN
-              </h1>
-              <p class="text-base sm:text-xl font-semibold text-[#38bdf8] glow-cyan">
-                Unity Developer &amp; Technical Game Designer
+            <div class="space-y-3">
+              <pre class="ascii-logo font-bold text-[#4ade80] glow-green select-all" aria-label="mushuacan">${escapeHtml(ASCII_BANNER)}</pre>
+              <p class="text-sm sm:text-lg font-semibold text-[#38bdf8] glow-cyan">
+                ${formatRoleHighlight(SITE_CONFIG.role)}
               </p>
             </div>
 
             <p class="text-xs sm:text-sm text-[#cbd5e1] max-w-3xl leading-relaxed">
-              Bridging game design vision and technical execution. Focused on modular gameplay systems
-              (<span class="text-[#4ade80]">FSM</span>, <span class="text-[#4ade80]">Object Pooling</span>),
-              frame-accurate combat mechanics (<span class="text-[#4ade80]">Hitbox/Hurtbox</span>),
-              <span class="text-[#38bdf8]">2D Modular Skeletal Rigging</span>, and
-              <span class="text-[#fbbf24]">Network Synchronization</span>.
+              ${escapeHtml(SITE_CONFIG.bio)}
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                onclick="runCommand('cd /projects', () => renderView('projects'))"
-                class="px-4 py-2.5 rounded-lg bg-[#4ade80] text-[#0b0f14] font-bold text-xs sm:text-sm hover:bg-[#86efac] transition"
-              >
-                &gt; Explore Projects
-              </button>
-              <button
-                onclick="runCommand('cd /experiments', () => renderView('experiments'))"
-                class="px-4 py-2.5 rounded-lg border border-[#fbbf24]/50 bg-[#fbbf24]/10 text-[#fbbf24] font-semibold text-xs sm:text-sm hover:bg-[#fbbf24]/20 transition"
-              >
-                &gt; Indie Experiments
-              </button>
-              <button
-                onclick="runCommand('cat skills.json', () => renderView('skills'))"
-                class="px-4 py-2.5 rounded-lg border border-[#223040] bg-[#161f2a] text-[#e2e8f0] hover:border-[#38bdf8] hover:text-[#38bdf8] font-medium text-xs sm:text-sm transition"
-              >
-                &gt; View skills.json
-              </button>
-            </div>
           </div>
 
-          <!-- Clean Directory Grid -->
           <div class="space-y-3">
             <div class="flex items-center justify-between text-xs text-[#8b9eb3] px-1">
               <span>// ROOT DIRECTORY</span>
@@ -708,40 +731,14 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button
-                onclick="runCommand('cd /projects', () => renderView('projects'))"
-                class="term-panel term-card text-left p-5 space-y-2.5 cursor-pointer"
-              >
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-[#4ade80]">[01] DIR</span>
-                  <span class="text-[#8b9eb3]">4 Featured Unity Games</span>
-                </div>
-                <div class="text-lg font-bold text-[#e2e8f0]">/projects</div>
-                <p class="text-xs text-[#94a3b8] leading-relaxed">
-                  Warchaic (Steam), Cinderbourne (Soulslike Metroidvania), Zombi Slayers, and Aerial Phoenix.
-                </p>
-              </button>
-
-              <button
-                onclick="runCommand('cd /experiments', () => renderView('experiments'))"
-                class="term-panel term-card-amber text-left p-5 space-y-2.5 cursor-pointer"
-              >
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-[#fbbf24]">[02] DIR</span>
-                  <span class="text-[#8b9eb3]">4 Pure-Code &amp; Indie Prototypes</span>
-                </div>
-                <div class="text-lg font-bold text-[#e2e8f0]">/experiments</div>
-                <p class="text-xs text-[#94a3b8] leading-relaxed">
-                  Beynelebyat, Kervan.exe, CanAlan, and Tepeden Kaydırmaca — console &amp; experimental games.
-                </p>
-              </button>
+              ${sectionCards}
 
               <button
                 onclick="runCommand('cat skills.json', () => renderView('skills'))"
                 class="term-panel term-card-cyan text-left p-5 space-y-2.5 cursor-pointer"
               >
                 <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-[#38bdf8]">[03] JSON</span>
+                  <span class="font-bold text-[#38bdf8]">[JSON]</span>
                   <span class="text-[#8b9eb3]">Technical Profile &amp; Education</span>
                 </div>
                 <div class="text-lg font-bold text-[#e2e8f0]">/skills.json</div>
@@ -755,7 +752,7 @@
                 class="term-panel term-card text-left p-5 space-y-2.5 cursor-pointer"
               >
                 <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-[#4ade80]">[04] LINK</span>
+                  <span class="font-bold text-[#4ade80]">[LINK]</span>
                   <span class="text-[#8b9eb3]">Email, itch.io, GitHub, Steam</span>
                 </div>
                 <div class="text-lg font-bold text-[#e2e8f0]">/contact</div>
@@ -769,42 +766,162 @@
       `;
     }
 
-    // Shared Media Tabs Renderer: [1] VIDEO & [2] SCREENSHOTS
-    function getMediaTabsHTML(item) {
-      const videoContent = item.videoId
-        ? `
-          <div class="w-full aspect-video rounded-lg overflow-hidden border border-[#223040] bg-black">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/${item.videoId}"
-              title="${item.title} Gameplay Video"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-          </div>
-        `
+    function getSectionListHTML(sec) {
+      const theme = THEME_MAP[sec.color] || THEME_MAP.green;
+      const items = SECTION_ITEMS[sec.id] || [];
+
+      const cards = items.length > 0
+        ? items.map((item, idx) => {
+            const itemTheme = THEME_MAP[item.color || sec.color] || theme;
+            const num = String(idx + 1).padStart(2, '0');
+            return `
+              <button
+                onclick="runCommand('open ${sec.id}/${item.id}', () => renderView('item-detail', '${sec.id}', '${item.id}'))"
+                class="term-panel ${itemTheme.cardHover} text-left p-5 flex flex-col justify-between gap-4 cursor-pointer"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-[#8b9eb3]">[${num}]</span>
+                      ${item.badge ? `<span class="text-[11px] px-2 py-0.5 rounded border ${itemTheme.badge} font-semibold">${escapeHtml(item.badge)}</span>` : ''}
+                    </div>
+                    ${item.date ? `<span class="text-xs text-[#8b9eb3]">${escapeHtml(item.date)}</span>` : ''}
+                  </div>
+
+                  <div>
+                    <h2 class="text-lg font-bold ${itemTheme.text}">${escapeHtml(item.title)}</h2>
+                    ${item.role ? `<p class="text-xs text-[#38bdf8] mt-0.5">${escapeHtml(item.role)}</p>` : ''}
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-[#94a3b8] leading-relaxed">${escapeHtml(item.summary)}</p>
+                </div>
+
+                <div class="space-y-3">
+                  ${(item.tags && item.tags.length) ? `
+                    <div class="flex flex-wrap gap-1.5">
+                      ${item.tags.slice(0, 4).map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-[#0b0f14] border border-[#223040] text-[#cbd5e1]">${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                  ` : ''}
+                  <div class="text-xs ${itemTheme.text} flex items-center justify-between pt-2.5 border-t border-[#223040]">
+                    <span>&gt; open ${escapeHtml(sec.id)}/${escapeHtml(item.id)}</span>
+                    <span>[ENTER] -&gt;</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')
         : `
-          <div class="viewport-grid rounded-lg border border-[#223040] p-6 sm:p-10 min-h-[220px] flex flex-col items-center justify-center text-center space-y-3">
-            <span class="px-3 py-1 rounded border border-[#fbbf24]/40 bg-[#fbbf24]/10 text-[#fbbf24] text-[11px] font-semibold">
-              NO_VIDEO_LINKED // MEDIA STREAM OFFLINE
-            </span>
-            <p class="text-xs sm:text-sm text-[#cbd5e1] max-w-md">
-              No YouTube gameplay video is linked for <span class="text-[#4ade80] font-semibold">${item.title}</span> yet.
-            </p>
-            <a
-              href="${item.link}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2 rounded-lg border border-[#223040] bg-[#161f2a] text-[#38bdf8] hover:border-[#38bdf8] text-xs font-semibold transition"
-            >
-              ${item.linkLabel || 'View Project Page'} ↗
-            </a>
+          <div class="term-panel p-8 text-center text-xs sm:text-sm text-[#8b9eb3] col-span-full">
+            No entries published in ${escapeHtml(sec.label)} yet.
           </div>
         `;
 
-      const shot1 = `assets/${item.id}_1.png`;
-      const shot2 = `assets/${item.id}_2.png`;
+      return `
+        <section class="view-enter space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold ${theme.text} ${theme.glow}">[DIR] ${escapeHtml(sec.label)}</h1>
+              <p class="text-xs sm:text-sm text-[#8b9eb3]">${escapeHtml(sec.subtitle || sec.description || '')}</p>
+            </div>
+            <button
+              onclick="runCommand('cd /home', () => renderView('home'))"
+              class="px-3 py-1.5 rounded border border-[#223040] text-xs text-[#e2e8f0] ${theme.borderHover} transition"
+            >
+              &lt;- cd /home
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cards}
+          </div>
+        </section>
+      `;
+    }
+
+    function getMediaTabsHTML(item) {
+      const videoList = Array.isArray(item.videos)
+        ? item.videos.filter(Boolean)
+        : (item.videoId ? [item.videoId] : []);
+      const hasVideo = videoList.length > 0;
+      const shots = Array.isArray(item.screenshots) ? item.screenshots : [];
+      const hasShots = shots.length > 0;
+      const defaultTab = (!hasVideo && hasShots) ? 'screenshots' : 'video';
+
+      const videoGridClass = videoList.length > 1
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-4'
+        : 'w-full';
+
+      const videoContent = hasVideo
+        ? `
+          <div class="${videoGridClass}">
+            ${videoList.map((vid, idx) => `
+              <div class="w-full aspect-video rounded-lg overflow-hidden border border-[#223040] bg-black">
+                <iframe
+                  class="w-full h-full"
+                  src="https://www.youtube.com/embed/${encodeURIComponent(vid)}"
+                  title="${escapeHtml(item.title)} Video ${idx + 1}"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            `).join('')}
+          </div>
+        `
+        : `
+          <div class="viewport-grid rounded-lg border border-[#223040] p-6 sm:p-10 min-h-[200px] flex flex-col items-center justify-center text-center space-y-3">
+            <span class="px-3 py-1 rounded border border-[#223040] bg-[#161f2a] text-[#8b9eb3] text-[11px] font-semibold">
+              NO VIDEO AVAILABLE
+            </span>
+            <p class="text-xs sm:text-sm text-[#cbd5e1] max-w-md">
+              No gameplay video is linked for <span class="text-[#4ade80] font-semibold">${escapeHtml(item.title)}</span> yet.
+            </p>
+            ${item.link ? `
+              <a
+                href="${escapeHtml(item.link)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-lg border border-[#223040] bg-[#161f2a] text-[#38bdf8] hover:border-[#38bdf8] text-xs font-semibold transition"
+              >
+                ${escapeHtml(item.linkLabel || 'View Project Page')} ↗
+              </a>
+            ` : ''}
+          </div>
+        `;
+
+      const shotsContent = hasShots
+        ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${shots.map((src, idx) => `
+              <div class="shot-card rounded-lg overflow-hidden border border-[#223040] hover:border-[#38bdf8] transition bg-[#090d12]">
+                <img
+                  src="${escapeHtml(src)}"
+                  alt="${escapeHtml(item.title)} Screenshot ${idx + 1}"
+                  onerror="handleImgError(this)"
+                  onclick="openLightbox(this.src, '${escapeHtml(item.title)} — Screenshot ${String(idx + 1).padStart(2, '0')}')"
+                  class="w-full h-44 sm:h-48 object-cover cursor-zoom-in"
+                />
+              </div>
+            `).join('')}
+          </div>
+        `
+        : `
+          <div class="viewport-grid rounded-lg border border-[#223040] p-6 sm:p-10 min-h-[200px] flex flex-col items-center justify-center text-center space-y-2">
+            <span class="px-3 py-1 rounded border border-[#223040] bg-[#161f2a] text-[#8b9eb3] text-[11px] font-semibold">
+              NO SCREENSHOTS AVAILABLE
+            </span>
+            <p class="text-xs sm:text-sm text-[#94a3b8] max-w-md">
+              No screenshots have been published for <span class="text-[#e2e8f0] font-semibold">${escapeHtml(item.title)}</span> yet.
+            </p>
+          </div>
+        `;
+
+      const videoBtnClass = defaultTab === 'video'
+        ? 'bg-[#4ade80]/15 text-[#4ade80] border-[#4ade80]'
+        : 'text-[#8b9eb3] border-[#223040] hover:text-[#4ade80]';
+      const shotsBtnClass = defaultTab === 'screenshots'
+        ? 'bg-[#38bdf8]/15 text-[#38bdf8] border-[#38bdf8]'
+        : 'text-[#8b9eb3] border-[#223040] hover:text-[#38bdf8]';
 
       return `
         <div class="space-y-3">
@@ -814,296 +931,134 @@
               <button
                 id="tab-video"
                 onclick="switchViewportTab('video')"
-                class="px-3 py-1 rounded text-xs font-semibold border bg-[#4ade80]/15 text-[#4ade80] border-[#4ade80] transition"
+                class="px-3 py-1 rounded text-xs font-semibold border ${videoBtnClass} transition"
               >
-                [1] VIDEO
+                [1] VIDEO ${videoList.length > 1 ? `(${videoList.length})` : ''}
               </button>
               <button
                 id="tab-screenshots"
                 onclick="switchViewportTab('screenshots')"
-                class="px-3 py-1 rounded text-xs font-semibold border text-[#8b9eb3] border-[#223040] hover:text-[#38bdf8] transition"
+                class="px-3 py-1 rounded text-xs font-semibold border ${shotsBtnClass} transition"
               >
-                [2] SCREENSHOTS
+                [2] SCREENSHOTS ${hasShots ? `(${shots.length})` : ''}
               </button>
             </div>
           </div>
 
-          <!-- Tab 1: Video -->
-          <div id="pane-video">
+          <div id="pane-video" class="${defaultTab === 'video' ? '' : 'hidden'}">
             ${videoContent}
           </div>
 
-          <!-- Tab 2: Screenshots (Auto-loads assets/<slug>_1.png & _2.png) -->
-          <div id="pane-screenshots" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="rounded-lg overflow-hidden">
-              <img
-                src="${shot1}"
-                alt="${item.title} Screenshot 1"
-                onerror="handleImgError(this, '${shot1}')"
-                onclick="openLightbox(this.src, '${item.title} — Screenshot 01')"
-                class="w-full h-44 sm:h-52 object-cover rounded-lg border border-[#223040] hover:border-[#38bdf8] cursor-zoom-in transition"
-              />
-            </div>
-            <div class="rounded-lg overflow-hidden">
-              <img
-                src="${shot2}"
-                alt="${item.title} Screenshot 2"
-                onerror="handleImgError(this, '${shot2}')"
-                onclick="openLightbox(this.src, '${item.title} — Screenshot 02')"
-                class="w-full h-44 sm:h-52 object-cover rounded-lg border border-[#223040] hover:border-[#38bdf8] cursor-zoom-in transition"
-              />
-            </div>
+          <div id="pane-screenshots" class="${defaultTab === 'screenshots' ? '' : 'hidden'}">
+            ${shotsContent}
           </div>
         </div>
       `;
     }
 
-    // 2. FEATURED PROJECTS LIST VIEW
-    function getProjectsListHTML() {
-      const cards = FEATURED_GAMES.map(game => `
-        <button
-          onclick="runCommand('open --project ${game.id}', () => renderView('project-detail', '${game.id}'))"
-          class="term-panel term-card text-left p-5 flex flex-col justify-between gap-4 cursor-pointer"
-        >
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-[#8b9eb3]">${game.code}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded border ${game.badgeColor} font-semibold">${game.badge}</span>
-              </div>
-              <span class="text-xs text-[#8b9eb3]">${game.date}</span>
-            </div>
-
-            <div>
-              <h2 class="text-lg font-bold text-[#4ade80]">${game.title}</h2>
-              <p class="text-xs text-[#38bdf8] mt-0.5">${game.role}</p>
-            </div>
-
-            <p class="text-xs sm:text-sm text-[#94a3b8] leading-relaxed">${game.summary}</p>
-          </div>
-
-          <div class="space-y-3">
-            <div class="flex flex-wrap gap-1.5">
-              ${game.tags.slice(0, 4).map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-[#0b0f14] border border-[#223040] text-[#cbd5e1]">${t}</span>`).join('')}
-            </div>
-            <div class="text-xs text-[#4ade80] flex items-center justify-between pt-2.5 border-t border-[#223040]">
-              <span>&gt; open --project ${game.id}</span>
-              <span>[ENTER] -&gt;</span>
-            </div>
-          </div>
-        </button>
-      `).join('');
-
+    function getItemDetailHTML(sec, item) {
+      const theme = THEME_MAP[item.color || sec.color] || THEME_MAP.green;
       return `
         <section class="view-enter space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 class="text-xl sm:text-2xl font-bold text-[#4ade80] glow-green">[DIR] /projects</h1>
-              <p class="text-xs sm:text-sm text-[#8b9eb3]">Select a Unity project to inspect its media showcase, architecture, and contributions.</p>
-            </div>
             <button
-              onclick="runCommand('cd /home', () => renderView('home'))"
-              class="px-3 py-1.5 rounded border border-[#223040] text-xs text-[#e2e8f0] hover:border-[#4ade80] hover:text-[#4ade80] transition"
+              onclick="runCommand('cd ${sec.label}', () => renderView('section', '${sec.id}'))"
+              class="px-3 py-1.5 rounded border border-[#223040] text-xs text-[#e2e8f0] ${theme.borderHover} transition"
             >
-              &lt;- cd /home
+              &lt;- cd ${escapeHtml(sec.label)}
             </button>
+            <span class="text-xs text-[#8b9eb3]">
+              ${[item.date, item.team].filter(Boolean).map(escapeHtml).join(' · ')}
+            </span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${cards}
-          </div>
-        </section>
-      `;
-    }
-
-    // 2B. RICH PROJECT DOSSIER ROOM (MEDIA VIEWPORT + ARCHITECTURE DIAGRAM + CONTRIBUTIONS)
-    function getProjectDetailHTML(game) {
-      return `
-        <section class="view-enter space-y-6">
-          <!-- Breadcrumb & Back -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button
-              onclick="runCommand('cd /projects', () => renderView('projects'))"
-              class="px-3 py-1.5 rounded border border-[#223040] text-xs text-[#e2e8f0] hover:border-[#4ade80] hover:text-[#4ade80] transition"
-            >
-              &lt;- cd /projects
-            </button>
-            <span class="text-xs text-[#8b9eb3]">${game.date} &middot; ${game.team}</span>
-          </div>
-
-          <!-- Main Dossier Panel -->
           <div class="term-panel p-5 sm:p-7 space-y-6">
-            <!-- Header & External Links -->
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#223040] pb-5">
               <div class="space-y-1.5">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold text-[#8b9eb3]">[EXE]</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded border ${game.badgeColor} font-semibold">${game.badge}</span>
+                  <span class="text-xs font-bold text-[#8b9eb3]">[FILE]</span>
+                  ${item.badge ? `<span class="text-[11px] px-2 py-0.5 rounded border ${theme.badge} font-semibold">${escapeHtml(item.badge)}</span>` : ''}
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#4ade80] glow-green pt-1">${game.title}</h1>
-                <p class="text-xs sm:text-sm text-[#38bdf8]">${game.role} &mdash; ${game.platform}</p>
+                <h1 class="text-2xl sm:text-3xl font-extrabold ${theme.text} ${theme.glow} pt-1">${escapeHtml(item.title)}</h1>
+                ${(item.role || item.platform) ? `
+                  <p class="text-xs sm:text-sm text-[#38bdf8]">
+                    ${[item.role, item.platform].filter(Boolean).map(escapeHtml).join(' — ')}
+                  </p>
+                ` : ''}
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
-                <a
-                  href="${game.link}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-lg bg-[#4ade80] text-[#0b0f14] font-bold text-xs sm:text-sm hover:bg-[#86efac] transition"
-                >
-                  ${game.linkLabel} ↗
-                </a>
-                <a
-                  href="${game.repoLink}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3.5 py-2 rounded-lg border border-[#223040] bg-[#161f2a] text-[#e2e8f0] hover:border-[#38bdf8] hover:text-[#38bdf8] font-medium text-xs sm:text-sm transition"
-                >
-                  GitHub ↗
-                </a>
+                ${item.link ? `
+                  <a
+                    href="${escapeHtml(item.link)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-lg ${theme.btn} font-bold text-xs sm:text-sm transition"
+                  >
+                    ${escapeHtml(item.linkLabel || 'Open Link')} ↗
+                  </a>
+                ` : ''}
+                ${item.repoLink ? `
+                  <a
+                    href="${escapeHtml(item.repoLink)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-lg border border-[#223040] bg-[#161f2a] text-[#e2e8f0] hover:border-[#38bdf8] hover:text-[#38bdf8] font-medium text-xs sm:text-sm transition"
+                  >
+                    GitHub ↗
+                  </a>
+                ` : ''}
               </div>
             </div>
 
-            <!-- Interactive Media Viewport: [1] VIDEO & [2] SCREENSHOTS -->
-            ${getMediaTabsHTML(game)}
+            ${getMediaTabsHTML(item)}
 
-            <!-- Overview -->
-            <p class="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">${game.summary}</p>
+            <p class="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">${escapeHtml(item.summary)}</p>
 
-            <!-- Tech Stack -->
-            <div>
-              <h2 class="text-xs uppercase tracking-wider text-[#8b9eb3] mb-2.5">// Tech Stack &amp; Tools</h2>
-              <div class="flex flex-wrap gap-2">
-                ${game.tags.map(t => `<span class="text-xs px-2.5 py-1 rounded bg-[#0b0f14] border border-[#223040] text-[#4ade80]">${t}</span>`).join('')}
-              </div>
-            </div>
-
-            <!-- What I Built -->
-            <div>
-              <h2 class="text-xs uppercase tracking-wider text-[#8b9eb3] mb-3">// What I Built (Technical &amp; Design Breakdown)</h2>
-              <ul class="space-y-3 text-xs sm:text-sm text-[#cbd5e1]">
-                ${game.highlights.map(item => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[#4ade80] font-bold shrink-0">&gt;</span>
-                    <span class="leading-relaxed">${item}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    // 3. EXPERIMENTAL & PURE-CODE PROJECTS LIST VIEW
-    function getExperimentsListHTML() {
-      const cards = EXPERIMENTAL_PROJECTS.map(exp => `
-        <button
-          onclick="runCommand('open --exp ${exp.id}', () => renderView('experiment-detail', '${exp.id}'))"
-          class="term-panel term-card-amber text-left p-5 flex flex-col justify-between gap-4 cursor-pointer"
-        >
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-[#fbbf24]">${exp.code}</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-[#0b0f14] border border-[#223040] text-[#38bdf8]">${exp.platform}</span>
-            </div>
-            <div>
-              <h2 class="text-lg font-bold text-[#e2e8f0]">${exp.title}</h2>
-              <p class="text-xs text-[#fbbf24] mt-0.5">${exp.category}</p>
-            </div>
-            <p class="text-xs sm:text-sm text-[#94a3b8] leading-relaxed">${exp.summary}</p>
-          </div>
-          <div class="text-xs text-[#fbbf24] flex items-center justify-between pt-2.5 border-t border-[#223040]">
-            <span>&gt; open --exp ${exp.id}</span>
-            <span>[ENTER] -&gt;</span>
-          </div>
-        </button>
-      `).join('');
-
-      return `
-        <section class="view-enter space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 class="text-xl sm:text-2xl font-bold text-[#fbbf24] glow-amber">[DIR] /experiments</h1>
-              <p class="text-xs sm:text-sm text-[#8b9eb3]">Text-based systems, console narratives, and experimental indie prototypes.</p>
-            </div>
-            <button
-              onclick="runCommand('cd /home', () => renderView('home'))"
-              class="px-3 py-1.5 rounded border border-[#223040] text-xs text-[#e2e8f0] hover:border-[#fbbf24] hover:text-[#fbbf24] transition"
-            >
-              &lt;- cd /home
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${cards}
-          </div>
-        </section>
-      `;
-    }
-
-    // 3B. EXPERIMENT DETAIL ROOM
-    function getExperimentDetailHTML(exp) {
-      return `
-        <section class="view-enter space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button
-              onclick="runCommand('cd /experiments', () => renderView('experiments'))"
-              class="px-3 py-1.5 rounded border border-[#223040] text-xs text-[#e2e8f0] hover:border-[#fbbf24] hover:text-[#fbbf24] transition"
-            >
-              &lt;- cd /experiments
-            </button>
-            <span class="text-xs text-[#8b9eb3]">${exp.code} &middot; ${exp.platform}</span>
-          </div>
-
-          <div class="term-panel p-5 sm:p-7 space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#223040] pb-5">
+            ${(item.tags && item.tags.length) ? `
               <div>
-                <span class="text-xs text-[#fbbf24] font-semibold">${exp.category}</span>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#e2e8f0] mt-1">${exp.title}</h1>
+                <h2 class="text-xs uppercase tracking-wider text-[#8b9eb3] mb-2.5">// Tech Stack &amp; Tags</h2>
+                <div class="flex flex-wrap gap-2">
+                  ${item.tags.map(t => `<span class="text-xs px-2.5 py-1 rounded bg-[#0b0f14] border border-[#223040] ${theme.text}">${escapeHtml(t)}</span>`).join('')}
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <a
-                  href="${exp.link}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-lg bg-[#fbbf24] text-[#0b0f14] font-bold text-xs sm:text-sm hover:bg-[#fcd34d] transition"
-                >
-                  View on itch.io ↗
-                </a>
-                <a
-                  href="${exp.repoLink}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3.5 py-2 rounded-lg border border-[#223040] bg-[#161f2a] text-[#e2e8f0] hover:border-[#38bdf8] hover:text-[#38bdf8] font-medium text-xs sm:text-sm transition"
-                >
-                  GitHub ↗
-                </a>
+            ` : ''}
+
+            ${(item.highlights && item.highlights.length) ? `
+              <div>
+                <h2 class="text-xs uppercase tracking-wider text-[#8b9eb3] mb-3">// Technical &amp; Design Breakdown</h2>
+                <ul class="space-y-3 text-xs sm:text-sm text-[#cbd5e1]">
+                  ${item.highlights.map(h => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="${theme.text} font-bold shrink-0">&gt;</span>
+                      <span class="leading-relaxed">${escapeHtml(h)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
               </div>
-            </div>
-
-            <!-- Interactive Media Viewport: [1] VIDEO & [2] SCREENSHOTS -->
-            ${getMediaTabsHTML(exp)}
-
-            <p class="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">${exp.summary}</p>
-
-            <div>
-              <h2 class="text-xs uppercase tracking-wider text-[#8b9eb3] mb-3">// Design Focus &amp; Notes</h2>
-              <ul class="space-y-2.5 text-xs sm:text-sm text-[#cbd5e1]">
-                ${exp.highlights.map(h => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[#fbbf24] font-bold shrink-0">&gt;</span>
-                    <span class="leading-relaxed">${h}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
+            ` : ''}
           </div>
         </section>
       `;
     }
 
-    // 4. SKILLS & SPECS VIEW
+    // 3. SKILLS VIEW (Fixed: cyan top-level keys, amber nested keys, green string values)
+    function syntaxHighlightJSON(obj) {
+      const raw = JSON.stringify(obj, null, 2);
+      return raw.split('\n').map(line => {
+        const safeLine = escapeHtml(line);
+        const indentMatch = line.match(/^(\s*)/);
+        const indent = indentMatch ? indentMatch[1].length : 0;
+        return safeLine.replace(/(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;)(\s*:)?/g, (match, str, colon) => {
+          if (colon) {
+            const keyColor = indent <= 2 ? 'text-[#38bdf8]' : 'text-[#fbbf24]';
+            return `<span class="${keyColor}">${str}</span>${colon}`;
+          }
+          return `<span class="text-[#4ade80]">${str}</span>`;
+        });
+      }).join('\n');
+    }
+
     function getSkillsHTML() {
       return `
         <section class="view-enter space-y-6">
@@ -1121,45 +1076,45 @@
           </div>
 
           <div class="term-panel p-5 sm:p-7 overflow-x-auto text-xs sm:text-sm leading-relaxed">
-<pre class="text-[#e2e8f0]">{
-  <span class="text-[#38bdf8]">"developer"</span>: <span class="text-[#4ade80]">"Mushuacan"</span>,
-  <span class="text-[#38bdf8]">"role"</span>: <span class="text-[#4ade80]">"Unity Developer &amp; Technical Game Designer"</span>,
-  <span class="text-[#38bdf8]">"location"</span>: <span class="text-[#4ade80]">"Istanbul, Turkey"</span>,
-  <span class="text-[#38bdf8]">"education"</span>: {
-    <span class="text-[#fbbf24]">"university"</span>: <span class="text-[#4ade80]">"Istinye University"</span>,
-    <span class="text-[#fbbf24]">"degree"</span>: <span class="text-[#4ade80]">"Digital Game Design"</span>,
-    <span class="text-[#fbbf24]">"period"</span>: <span class="text-[#4ade80]">"2022–2026"</span>
-  },
-  <span class="text-[#38bdf8]">"languages"</span>: [<span class="text-[#4ade80]">"Turkish (Native)"</span>, <span class="text-[#4ade80]">"English (B2)"</span>],
-  <span class="text-[#38bdf8]">"skills"</span>: {
-    <span class="text-[#fbbf24]">"game_engines_and_vcs"</span>: [
-      <span class="text-[#4ade80]">"Unity (C#)"</span>, <span class="text-[#4ade80]">"Unreal Engine"</span>, <span class="text-[#4ade80]">"Git"</span>, <span class="text-[#4ade80]">"GitHub"</span>
-    ],
-    <span class="text-[#fbbf24]">"architecture_and_systems"</span>: [
-      <span class="text-[#4ade80]">"Finite State Machines (FSM)"</span>,
-      <span class="text-[#4ade80]">"Object Pooling"</span>,
-      <span class="text-[#4ade80]">"Custom Hitbox/Hurtbox Systems"</span>,
-      <span class="text-[#4ade80]">"Network Synchronization"</span>,
-      <span class="text-[#4ade80]">"Game Feel / Juice"</span>
-    ],
-    <span class="text-[#fbbf24]">"game_design"</span>: [
-      <span class="text-[#4ade80]">"System Design"</span>, <span class="text-[#4ade80]">"Combat Mechanics"</span>,
-      <span class="text-[#4ade80]">"Level Design (Tilemap)"</span>, <span class="text-[#4ade80]">"Balancing"</span>, <span class="text-[#4ade80]">"Prototyping"</span>
-    ],
-    <span class="text-[#fbbf24]">"tech_art_and_ui"</span>: [
-      <span class="text-[#4ade80]">"2D Modular Skeletal Rigging"</span>,
-      <span class="text-[#4ade80]">"UI Implementation &amp; Polish (DOTween)"</span>,
-      <span class="text-[#4ade80]">"Krita"</span>, <span class="text-[#4ade80]">"Photopea"</span>
-    ]
-  }
-}</pre>
+            <pre class="text-[#e2e8f0]">${syntaxHighlightJSON(SITE_CONFIG.skills || {})}</pre>
           </div>
         </section>
       `;
     }
 
-    // 5. CONTACT VIEW
     function getContactHTML() {
+      const cards = (SITE_CONFIG.contact || []).map((c) => {
+        const theme = THEME_MAP[c.color] || THEME_MAP.green;
+        if (c.type === 'email') {
+          return `
+            <div class="term-panel ${theme.cardHover} p-5 space-y-3">
+              <div class="text-xs text-[#8b9eb3]">${escapeHtml(c.label)}</div>
+              <a href="${escapeHtml(c.url)}" class="block text-base font-bold ${theme.text} hover:underline break-all">
+                ${escapeHtml(c.title)}
+              </a>
+              <button
+                onclick="copyText('${escapeHtml(c.title)}')"
+                class="text-xs px-2.5 py-1 rounded border border-[#223040] bg-[#161f2a] text-[#cbd5e1] ${theme.borderHover} transition"
+              >
+                &gt; copy_address()
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <a
+            href="${escapeHtml(c.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="term-panel ${theme.cardHover} block p-5 space-y-2"
+          >
+            <div class="text-xs text-[#8b9eb3]">${escapeHtml(c.label)}</div>
+            <div class="text-base font-bold ${theme.text}">${escapeHtml(c.title)}</div>
+            <div class="text-xs text-[#94a3b8]">${escapeHtml(c.subtitle || '')}</div>
+          </a>
+        `;
+      }).join('');
+
       return `
         <section class="view-enter space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1176,58 +1131,14 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="term-panel term-card p-5 space-y-3">
-              <div class="text-xs text-[#8b9eb3]">// EMAIL</div>
-              <a href="mailto:mushuacan@gmail.com" class="block text-base font-bold text-[#4ade80] hover:underline break-all">
-                mushuacan@gmail.com
-              </a>
-              <button
-                onclick="copyEmail()"
-                class="text-xs px-2.5 py-1 rounded border border-[#223040] bg-[#161f2a] text-[#cbd5e1] hover:border-[#4ade80] hover:text-[#4ade80] transition"
-              >
-                &gt; copy_address()
-              </button>
-            </div>
-
-            <a
-              href="https://mushuacan.itch.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="term-panel term-card-amber block p-5 space-y-2"
-            >
-              <div class="text-xs text-[#8b9eb3]">// ITCH.IO CATALOG</div>
-              <div class="text-base font-bold text-[#fbbf24]">mushuacan.itch.io ↗</div>
-              <div class="text-xs text-[#94a3b8]">Playable builds &amp; experimental games</div>
-            </a>
-
-            <a
-              href="https://github.com/mushuacan"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="term-panel term-card-cyan block p-5 space-y-2"
-            >
-              <div class="text-xs text-[#8b9eb3]">// GITHUB PROFILE</div>
-              <div class="text-base font-bold text-[#38bdf8]">github.com/mushuacan ↗</div>
-              <div class="text-xs text-[#94a3b8]">Source code &amp; repositories</div>
-            </a>
-
-            <a
-              href="https://store.steampowered.com/app/5094400/Warchaic/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="term-panel term-card-cyan block p-5 space-y-2"
-            >
-              <div class="text-xs text-[#8b9eb3]">// STEAM RELEASE</div>
-              <div class="text-base font-bold text-[#38bdf8]">Warchaic on Steam ↗</div>
-              <div class="text-xs text-[#94a3b8]">Online 1v1 Strategy (BIG-E)</div>
-            </a>
+            ${cards}
           </div>
         </section>
       `;
     }
 
     // =========================================================================
-    // MANUAL CONSOLE COMMAND PARSER
+    // DYNAMIC MANUAL CONSOLE COMMAND PARSER
     // =========================================================================
 
     document.getElementById('manual-cmd-input').addEventListener('keydown', (e) => {
@@ -1239,47 +1150,61 @@
       const logEl = document.getElementById('console-log');
       e.target.value = '';
 
+      const secNames = (SITE_CONFIG.sections || []).map(s => s.id);
+
       if (cmd === 'help') {
-        logEl.innerHTML = `<span class="text-[#38bdf8]">[HELP]</span> ls | home | projects | experiments | skills | contact | open warchaic | open cinderbourne | open zombi | open aerial | open kervan | open canalan | clear`;
-      } else if (cmd === 'ls') {
-        logEl.innerHTML = `<span class="text-[#4ade80]">[LS]</span> /projects  /experiments  /skills.json  /contact`;
-      } else if (cmd === 'clear') {
-        logEl.innerHTML = `<span class="text-[#8b9eb3]">[SYS] Console cleared.</span>`;
-      } else if (cmd === 'home' || cmd === 'about' || cmd.includes('cd /home') || cmd === 'cd ..' || cmd === 'cd ~') {
-        runCommand('cd /home', () => renderView('home'));
-      } else if (cmd === 'projects' || cmd === 'games' || cmd === 'cd /projects') {
-        runCommand('cd /projects', () => renderView('projects'));
-      } else if (cmd === 'experiments' || cmd === 'cd /experiments') {
-        runCommand('cd /experiments', () => renderView('experiments'));
-      } else if (cmd === 'skills' || cmd === 'cv' || cmd.includes('skills.json')) {
-        runCommand('cat skills.json', () => renderView('skills'));
-      } else if (cmd === 'contact' || cmd === 'email' || cmd === 'cd /contact') {
-        runCommand('cd /contact', () => renderView('contact'));
-      } else if (cmd.includes('warchaic')) {
-        runCommand('open --project warchaic', () => renderView('project-detail', 'warchaic'));
-      } else if (cmd.includes('cinder')) {
-        runCommand('open --project cinderbourne', () => renderView('project-detail', 'cinderbourne'));
-      } else if (cmd.includes('zombi')) {
-        runCommand('open --project zombi-slayers', () => renderView('project-detail', 'zombi-slayers'));
-      } else if (cmd.includes('aerial') || cmd.includes('phoenix')) {
-        runCommand('open --project aerial-phoenix', () => renderView('project-detail', 'aerial-phoenix'));
-      } else if (cmd.includes('kervan')) {
-        runCommand('open --exp kervan', () => renderView('experiment-detail', 'kervan'));
-      } else if (cmd.includes('canalan')) {
-        runCommand('open --exp canalan', () => renderView('experiment-detail', 'canalan'));
-      } else if (cmd.includes('beynelebyat')) {
-        runCommand('open --exp beynelebyat', () => renderView('experiment-detail', 'beynelebyat'));
-      } else if (cmd.includes('tepeden') || cmd.includes('kaydir')) {
-        runCommand('open --exp tepeden-kaydirmaca', () => renderView('experiment-detail', 'tepeden-kaydirmaca'));
-      } else {
-        logEl.innerHTML = `<span class="text-rose-400">[ERR]</span> Unknown command: '${escapeHtml(raw)}'. Type 'help' to see available commands.`;
+        logEl.innerHTML = `<span class="text-[#38bdf8]">[HELP]</span> ls | home | ${secNames.join(' | ')} | skills | contact | open &lt;name&gt; | clear`;
+        return;
       }
+      if (cmd === 'ls') {
+        const dirs = (SITE_CONFIG.sections || []).map(s => s.label).join('  ');
+        logEl.innerHTML = `<span class="text-[#4ade80]">[LS]</span> ${dirs}  /skills.json  /contact`;
+        return;
+      }
+      if (cmd === 'clear') {
+        logEl.innerHTML = `<span class="text-[#8b9eb3]">[SYS] Console cleared.</span>`;
+        return;
+      }
+      if (cmd === 'home' || cmd === 'about' || cmd === 'cd /home' || cmd === 'cd ..' || cmd === 'cd ~') {
+        runCommand('cd /home', () => renderView('home'));
+        return;
+      }
+      if (cmd === 'skills' || cmd === 'cv' || cmd.includes('skills.json')) {
+        runCommand('cat skills.json', () => renderView('skills'));
+        return;
+      }
+      if (cmd === 'contact' || cmd === 'email' || cmd === 'cd /contact') {
+        runCommand('cd /contact', () => renderView('contact'));
+        return;
+      }
+
+      const matchedSec = (SITE_CONFIG.sections || []).find(
+        s => cmd === s.id || cmd === `cd /${s.id}` || cmd === `cd ${s.label.toLowerCase()}`
+      );
+      if (matchedSec) {
+        runCommand(`cd ${matchedSec.label}`, () => renderView('section', matchedSec.id));
+        return;
+      }
+
+      const cleanQuery = cmd.replace(/^open\s+(--\w+\s+)?/, '').trim();
+      for (const sec of (SITE_CONFIG.sections || [])) {
+        const items = SECTION_ITEMS[sec.id] || [];
+        const matchedItem = items.find(
+          it =>
+            it.id.toLowerCase() === cleanQuery ||
+            it.title.toLowerCase().includes(cleanQuery) ||
+            cleanQuery.includes(it.id.toLowerCase())
+        );
+        if (matchedItem && cleanQuery.length >= 3) {
+          runCommand(`open ${sec.id}/${matchedItem.id}`, () => renderView('item-detail', sec.id, matchedItem.id));
+          return;
+        }
+      }
+
+      logEl.innerHTML = `<span class="text-rose-400">[ERR]</span> Unknown command: '${escapeHtml(raw)}'. Type 'help' to see available commands.`;
     });
 
-    // Boot Portfolio on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      renderView('home');
-    });
+    window.addEventListener('DOMContentLoaded', loadModularData);
   </script>
 </body>
 </html>

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "warchaic",
+    "title": "Warchaic",
+    "date": "11/2026",
+    "platform": "Unity (PC) | Online 1v1 Strategy",
+    "badge": "ONLINE",
+    "color": "amber",
+    "role": "Technical Artist & UI Designer",
+    "team": "Indie Project (as BIG-E)",
+    "link": "https://store.steampowered.com/app/5094400/Warchaic/",
+    "linkLabel": "View on Steam",
+    "repoLink": null,
+    "videos": ["rS2MGDYSc-8", "5bv53qemuPo"],
+    "screenshots": [
+      "assets/warchaic_1.png",
+      "assets/warchaic_2.png",
+      "assets/warchaic_3.png",
+      "assets/warchaic_4.png",
+      "assets/warchaic_5.png",
+      "assets/warchaic_6.png",
+      "assets/warchaic_7.png",
+      "assets/warchaic_8.png",
+      "assets/warchaic_9.png",
+      "assets/warchaic_10.png"
+    ],
+    "summary": "A fast-paced online 1v1 strategy game spanning 5 historical ages and 6 unique civilizations, featuring an auto-advancing frontline, economy management, and Policy Age Cards.",
+    "tags": [
+      "Unity",
+      "C#",
+      "2D Modular Rigging",
+      "Network Sync",
+      "DOTween",
+      "UI Pipeline",
+      "BIG-E"
+    ],
+    "highlights": [
+      "Modular 2D Skeletal Rigging: Designed a reusable base skeletal template in Unity that generates new units instantly by swapping sprite lists, animating all units natively in-engine.",
+      "Animation-Network Synchronization: Partnered on core networking logic to guarantee exact combat timing—ensuring hits and unit deaths resolve simultaneously across both clients in online 1v1 matches.",
+      "UI Polish & Environment: Built fluid main menu and HUD transitions with DOTween and implemented a dynamic day/night cycle background.",
+      "Art & Audio Pipeline: Integrated and optimized 2D/UI assets using AI-assisted workflows paired with manual sprite editing/clean-ups in Krita & Photopea, plus CC0 SFX and AI-assisted BGM direction."
+    ]
+  },
+  {
+    "id": "cinderbourne",
+    "title": "Cinderbourne",
+    "date": "01/2026",
+    "platform": "Unity (PC) | Single-player",
+    "badge": "SOULSLIKE METROIDVANIA",
+    "color": "amber",
+    "role": "Game Designer & Gameplay Programmer",
+    "team": "Graduation Project (as Brutalist Studio)",
+    "link": "https://mushuacan.itch.io/cinderbourne",
+    "linkLabel": "View on itch.io",
+    "repoLink": null,
+    "videos": ["yytNmiVb9Rc", "4GpaCwK1yZY"],
+    "screenshots": [],
+    "summary": "A challenging 2D Soulslike Metroidvania set in a dark, ruined world—built around deliberate stamina-based combat, frame-accurate hitboxes, and interconnected exploration.",
+    "tags": [
+      "Unity",
+      "C#",
+      "Finite State Machine",
+      "Hitbox/Hurtbox",
+      "Object Pooling",
+      "Tilemap",
+      "Brutalist Studio"
+    ],
+    "highlights": [
+      "Combat & Mechanics: Designed and programmed stamina-based melee combat, dodge-roll invincibility frames (i-frames), and punishing multi-pattern boss encounters.",
+      "Custom Hitbox/Hurtbox System: Engineered a dedicated collision architecture decoupled from physics bodies for frame-accurate combat precision.",
+      "Modular FSM Architecture: Built a clean Finite State Machine (FSM) driving both responsive player controls and complex enemy/boss AI behaviors.",
+      "Level Design & Optimization: Crafted interconnected Metroidvania zones using Unity Tilemaps and implemented Object Pooling to eliminate runtime GC spikes during heavy combat."
+    ]
+  },
+  {
+    "id": "zombi-slayers",
+    "title": "Zombi Slayers",
+    "date": "06/2025",
+    "platform": "Unity (PC) | 2-Player Local Co-op",
+    "badge": "CO-OP ACTION",
+    "color": "cyan",
+    "role": "Game Designer & Unity Developer",
+    "team": "Final Project (as Brutalist Studio)",
+    "link": "https://mushuacan.itch.io/zombi-slayers",
+    "linkLabel": "View on itch.io",
+    "repoLink": "https://github.com/mushuacan/DGD306-BrutalistStudios-ZombiSlayers",
+    "videoId": "OqaVOOWLUH4",
+    "screenshots": [],
+    "summary": "A 2-player local co-op 2D side-scrolling run-and-gun action game focused on cooperative synergy, class roles, and escalating wave pacing.",
+    "tags": [
+      "Unity",
+      "C#",
+      "2P Local Co-op",
+      "Level Pacing",
+      "Class Synergy",
+      "Boss Fight",
+      "Brutalist Studio"
+    ],
+    "highlights": [
+      "Content & Pacing: Designed 10 progressive levels featuring 5 distinct enemy types and a final boss encounter, delivering 20–50 minutes of cooperative gameplay.",
+      "Character & Synergy Design: Implemented 3 playable characters with distinct weapons, combat styles, and stats to actively encourage tactical 2-player teamwork."
+    ]
+  },
+  {
+    "id": "aerial-phoenix",
+    "title": "Aerial Phoenix",
+    "date": "12/2024",
+    "platform": "Unity (PC) | Single-player",
+    "badge": "SHOOT 'EM UP",
+    "color": "green",
+    "role": "Unity Developer",
+    "team": "Final Project (as Brutalist Studio)",
+    "link": "https://mushuacan.itch.io/aerial-phoenix",
+    "linkLabel": "View on itch.io",
+    "repoLink": "https://github.com/mushuacan/DGD303-BrutalistStudio_AerialPhoenix",
+    "videoId": "OAZXgrSKzRg",
+    "screenshots": [],
+    "summary": "A classic top-down vertical arcade Shoot 'em up featuring tight aircraft controls, enemy squadrons with unique attack patterns, and a multi-phase boss fight.",
+    "tags": [
+      "Unity",
+      "C#",
+      "Object Pooling",
+      "Boss AI",
+      "Arcade Loop",
+      "Brutalist Studio"
+    ],
+    "highlights": [
+      "Core Gameplay & Boss Fight: Programmed responsive player aircraft movement, shooting mechanics, and a multi-phase boss encounter across a fast-paced vertical stage.",
+      "Performance & Enemies: Built 3 enemy aircraft types with unique attack patterns and utilized Object Pooling to handle high-volume projectile waves smoothly."
+    ]
+  }
+]

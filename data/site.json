@@ -1,0 +1,121 @@
+{
+  "name": "mushuacan",
+  "role": "Unity *D*evelope*r* & T*e*chnic*a*l Ga*m*e D*e*signe*r*",
+  "status": "AVAILABLE FOR GAME DEV ROLES",
+  "location": "Istanbul, Turkey · Istinye Univ. Digital Game Design (2022–2026)",
+  "bio": "Bridging game design vision and technical execution. Focused on modular gameplay systems (FSM, Object Pooling), frame-accurate combat mechanics (Hitbox/Hurtbox), 2D Modular Skeletal Rigging, and Network Synchronization.",
+  "sections": [
+    {
+      "id": "games",
+      "label": "/games",
+      "code": "[01] DIR",
+      "color": "amber",
+      "subtitle": "Featured Studio & Released Games",
+      "description": "Warchaic (Steam, BIG-E) and Brutalist Studio titles: Cinderbourne, Zombi Slayers, and Aerial Phoenix.",
+      "dataFile": "data/games.json"
+    },
+    {
+      "id": "jams",
+      "label": "/jams",
+      "code": "[02] DIR",
+      "color": "amber",
+      "subtitle": "Game Jam Entries",
+      "description": "Rapidly built jam games exploring multiplayer fun, tilt controls, and experimental design: Tepeden Kaydırmaca, Beynelebyat, and Renk Cümbüşü.",
+      "dataFile": "data/jams.json"
+    },
+    {
+      "id": "console",
+      "label": "/console",
+      "code": "[03] DIR",
+      "color": "amber",
+      "subtitle": "Console & Pure Code Projects",
+      "description": "Text-based and terminal-driven games built primarily through pure code: Kervan.exe, 512, and CanAlan.",
+      "dataFile": "data/console.json"
+    },
+    {
+      "id": "prototypes",
+      "label": "/prototypes",
+      "code": "[04] DIR",
+      "color": "amber",
+      "subtitle": "Prototypes, Concepts & Learning Roots",
+      "description": "Work-in-progress prototypes, game design concepts, and early engine milestones: A.S.S.E.T., Wander Cog, and DGD Snake 202.",
+      "dataFile": "data/prototypes.json"
+    }
+  ],
+  "skills": {
+    "developer": "mushuacan",
+    "role": "Unity Developer & Technical Game Designer",
+    "location": "Istanbul, Turkey",
+    "education": {
+      "university": "Istinye University",
+      "degree": "Digital Game Design",
+      "period": "2022–2026"
+    },
+    "languages": [
+      "Turkish (Native)",
+      "English (B2)"
+    ],
+    "skills": {
+      "game_engines_and_vcs": [
+        "Unity (C#)",
+        "Unreal Engine",
+        "Git",
+        "GitHub"
+      ],
+      "architecture_and_systems": [
+        "Finite State Machines (FSM)",
+        "Object Pooling",
+        "Custom Hitbox/Hurtbox Systems",
+        "Network Synchronization",
+        "Game Feel / Juice"
+      ],
+      "game_design": [
+        "System Design",
+        "Combat Mechanics",
+        "Level Design (Tilemap)",
+        "Balancing",
+        "Prototyping"
+      ],
+      "tech_art_and_ui": [
+        "2D Modular Skeletal Rigging",
+        "UI Implementation & Polish (DOTween)",
+        "Krita",
+        "Photopea"
+      ]
+    }
+  },
+  "contact": [
+    {
+      "type": "email",
+      "label": "// EMAIL",
+      "title": "mushuacan@gmail.com",
+      "url": "mailto:mushuacan@gmail.com",
+      "subtitle": "Direct email",
+      "color": "green"
+    },
+    {
+      "type": "link",
+      "label": "// ITCH.IO CATALOG",
+      "title": "mushuacan.itch.io ↗",
+      "url": "https://mushuacan.itch.io",
+      "subtitle": "Playable builds & indie catalog",
+      "color": "cyan"
+    },
+    {
+      "type": "link",
+      "label": "// GITHUB PROFILE",
+      "title": "github.com/mushuacan ↗",
+      "url": "https://github.com/mushuacan",
+      "subtitle": "Source code & repositories",
+      "color": "cyan"
+    },
+    {
+      "type": "link",
+      "label": "// STEAM RELEASE",
+      "title": "Warchaic on Steam ↗",
+      "url": "https://store.steampowered.com/app/5094400/Warchaic/",
+      "subtitle": "Online 1v1 Strategy (BIG-E)",
+      "color": "amber"
+    }
+  ]
+}

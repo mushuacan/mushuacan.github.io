@@ -1,0 +1,82 @@
+[
+  {
+    "id": "kervan",
+    "title": "Kervan.exe",
+    "date": "Solo",
+    "platform": "Console (C#)",
+    "badge": "CONSOLE · C#",
+    "color": "cyan",
+    "role": "Solo Developer & Systems Designer",
+    "team": "Solo Project",
+    "link": "https://mushuacan.itch.io/kervan",
+    "linkLabel": "View on itch.io",
+    "repoLink": "https://github.com/mushuacan/Kervan",
+    "videoId": null,
+    "screenshots": [],
+    "summary": "A text-based caravan trading game built in C# for the console—focused on pure systems design, resource management, and risk-reward economic loops.",
+    "tags": [
+      "C#",
+      "Console",
+      "Economy Design",
+      "Systems Design",
+      "State Management"
+    ],
+    "highlights": [
+      "Designed and coded the complete trading loop, supply/demand logic, and caravan survival mechanics from scratch in C#.",
+      "Demonstrates clean terminal UI flow and structured game state handling without an engine."
+    ]
+  },
+  {
+    "id": "canalan",
+    "title": "CanAlan",
+    "date": "Game Jam",
+    "platform": "Console (C#)",
+    "badge": "CONSOLE · C# · JAM",
+    "color": "cyan",
+    "role": "Creator & Developer",
+    "team": "Game Jam Project",
+    "link": "https://mushuacan.itch.io/canalan",
+    "linkLabel": "Play on itch.io",
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [],
+    "summary": "A philosophical and experimental text-based game written in C# and played entirely in the console, created during a game jam to evoke mood and choice through text pacing.",
+    "tags": [
+      "C#",
+      "Console",
+      "Game Jam",
+      "Philosophical",
+      "Experimental"
+    ],
+    "highlights": [
+      "Uses terminal pacing, branching narrative states, and minimalist typography to build atmosphere without graphics.",
+      "Combines pure C# console programming with experimental narrative design."
+    ]
+  },
+  {
+    "id": "512",
+    "title": "512",
+    "date": "Solo",
+    "platform": "Console (Python)",
+    "badge": "CONSOLE · PYTHON",
+    "color": "green",
+    "role": "Solo Developer",
+    "team": "Solo Project",
+    "link": "https://github.com/mushuacan/512",
+    "linkLabel": "View Repository",
+    "repoLink": null,
+    "videoId": null,
+    "screenshots": [],
+    "summary": "A console-based Python replica of the classic 2048 grid puzzle game, focused on clean 2D matrix manipulation, tile merging rules, and lightweight terminal rendering.",
+    "tags": [
+      "Python",
+      "Console",
+      "2D Matrix Logic",
+      "Algorithms"
+    ],
+    "highlights": [
+      "Implemented directional grid sliding, deterministic tile-merge rules, and random tile spawning in pure Python.",
+      "Built an ASCII grid renderer directly for the command line without external game engines."
+    ]
+  }
+]
